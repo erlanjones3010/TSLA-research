@@ -1,0 +1,15 @@
+Row,Bundle part,Item,File name or URL,Provider / location,Title,Duration,Timestamp index (required elements),Status / notes
+1,1–2 Research evolution,Edition A + Edition B,Not required for the capstone,,,,,Not required (Edition A/B are the student's own)
+2,3 Repository,GitHub repository URL,https://github.com/erlanjones3010/TSLA-research/tree/main/Capstone,GitHub (erlanjones3010/TSLA-research),Meridian × Tesla — Integrated Financial Analysis System,,,Pending upload. README: https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/README.md
+3,3 Repository,Visible executed output,https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/output/results.md,GitHub,"results.md (also results.json, ai_extraction.json)",,,Pending upload
+4,3 Repository,Private-repository access confirmation,Public repository (accessible without login): https://github.com/erlanjones3010/TSLA-research,GitHub,,,,Repository is public; videos Unlisted
+5,4 Video 1,Video 1 URL,[pending],YouTube (Unlisted),[pending] Capstone – Video 1: How I Built It with AI,[≤6:00],[pending],Pending
+6,4 Video 1,Transcript 1,https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/docs/transcript-video-1.txt,GitHub; Brightspace,,,,Pending
+7,5 Video 2,Video 2 URL,[pending],YouTube (Unlisted),[pending] Capstone – Video 2: Technical Overview,[≤10:00],[pending],Pending
+8,5 Video 2,Transcript 2,https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/docs/transcript-video-2.txt,GitHub; Brightspace,,,,Pending
+9,6 Memo,Decision memo,https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/docs/decision-memo.md,GitHub; Brightspace,Decision Memo — Should Meridian Hold Tesla?,,,Draft; decision sections pending
+10,7 Video 3,Video 3 URL,[pending],YouTube (Unlisted),[pending] Capstone – Video 3: Committee Presentation,[≤8:00],[pending],Pending (opens with the system running live)
+11,7 Video 3 + record,Transcript 3; Validation and AI-use record,https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/docs/transcript-video-3.txt; https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/docs/validation-and-ai-use.md,GitHub; Brightspace,,,,Validation draft; Locked record pending
+12,Optional,Deployed output URL,Not applicable,,,,,Optional; system runs locally from the README
+13,Capstone,Launch-post draft,https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/docs/launch-post.md,GitHub; Brightspace,[your title],,,Pending (about 800 words; publishing optional)
+14,Capstone,AI-component pointer,ai_component.py → run_extraction() and guard(): https://github.com/erlanjones3010/TSLA-research/blob/main/Capstone/ai_component.py,GitHub,"Purdue GenAI Studio, llama3.3:70b",,,Validation evidence: docs/validation-and-ai-use.md (Generative-AI component); output/ai_extraction.json; output/ai_challenge_runs.json

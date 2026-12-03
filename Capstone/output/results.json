@@ -1,0 +1,134 @@
+{
+  "as_of": "2026-09-30",
+  "rf": 0.0526,
+  "price": 354.809998,
+  "tesla": {
+    "wacc": 0.12770996418410865,
+    "values": {
+      "DOWNSIDE": 6.7472455731586125,
+      "BASE": 15.914548112973954,
+      "UPSIDE": 37.11450034218267
+    }
+  },
+  "p1_reference": {
+    "wacc": 0.12304342111574644,
+    "values": {
+      "DOWNSIDE": 6.837552743466447,
+      "BASE": 16.538060894885763,
+      "UPSIDE": 39.097070885435265
+    }
+  },
+  "tsla_returns": {
+    "DOWNSIDE": -0.4891721278381801,
+    "BASE": -0.39353164535799334,
+    "UPSIDE": -0.2816137591508441
+  },
+  "scenario_used": "BASE",
+  "decision": {
+    "weights": {
+      "SGOV": 0.35,
+      "TLT": 0.0,
+      "VCIT": 0.25,
+      "SPY": 0.4,
+      "TSLA": 0.0
+    },
+    "expected_return": 0.0657850564334562,
+    "vol": 0.056396841000339606,
+    "current": {
+      "SGOV": 0.377908277724062,
+      "TLT": 0.0,
+      "VCIT": 0.0,
+      "SPY": 0.6220917222759381,
+      "TSLA": 0.0
+    },
+    "mu": {
+      "SGOV": 0.037414446952731995,
+      "TLT": 0.0526,
+      "VCIT": 0.0626,
+      "SPY": 0.0926,
+      "TSLA": -0.39353164535799334
+    },
+    "tsla_vol": 0.5493901927853463,
+    "objective_met": true,
+    "trade": 0.25000000000000006
+  },
+  "entry_return": 0.20652782917022705,
+  "entry_prices": {
+    "DOWNSIDE": 4.827052905757138,
+    "BASE": 11.38544090023101,
+    "UPSIDE": 26.552117420351916
+  },
+  "ke": 0.128362,
+  "forced": {
+    "size": 0.05,
+    "base": {
+      "SGOV": 0.35,
+      "TLT": 0.0,
+      "VCIT": 0.25,
+      "SPY": 0.4,
+      "TSLA": 0.0
+    },
+    "forced": {
+      "SGOV": 0.35,
+      "TLT": 0.0,
+      "VCIT": 0.25,
+      "SPY": 0.35000000000000003,
+      "TSLA": 0.05
+    },
+    "er": [
+      0.0657850564334562,
+      0.04147847416555653
+    ],
+    "vol": [
+      0.056396841000339606,
+      0.06732485453632998
+    ],
+    "worst_12m": [
+      0.10131538528187656,
+      0.13068919471297535
+    ],
+    "s6_ok": true
+  },
+  "checks": [
+    [
+      "Shared 10-yr yield: Project 1 used 4.79% (Sep 1); Meridian's point-in-time yield is 5.26% (Sep 30)",
+      47.00000000000003,
+      false,
+      "Mismatch above 25 bp: the system re-values Tesla at Meridian's yield so both components use one rate."
+    ],
+    [
+      "+1 point yield: Tesla value falls and Meridian's bond returns rise",
+      1.0,
+      true,
+      "Both components react to the shared input in the expected direction."
+    ]
+  ],
+  "monitor": {
+    "rows": [
+      {
+        "trigger": "Toward initiate: energy storage well above forecast (Project 1)",
+        "evidence": "36.0 GWh through Q3 vs 43.8 GWh BASE pace (-18%)",
+        "status": "Not met",
+        "source": "AI extraction, guarded"
+      },
+      {
+        "trigger": "Do not initiate: severe cash drain from capex (Project 1)",
+        "evidence": "Tesla expects more than $20B in 2026; model uses $20.5B",
+        "status": "Watch: guidance is a floor near the model",
+        "source": "AI extraction, guarded"
+      },
+      {
+        "trigger": "Condition to initiate: Robotaxi/FSD paid revenue at scale (Project 1)",
+        "evidence": "launch or pilot disclosed, no revenue figure",
+        "status": "Not met",
+        "source": "AI extraction, guarded"
+      }
+    ],
+    "adjusted": {
+      "growth_2026": 0.027837259100642386,
+      "value": 14.155050418516923,
+      "pace_gwh": 48.0,
+      "forecast_gwh": 58.375
+    }
+  }
+}

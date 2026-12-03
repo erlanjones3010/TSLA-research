@@ -1,0 +1,81 @@
+{
+  "llama3.2:latest": {
+    "raw_output": "{\n  \"energy_storage_gwh_ytd\": null,\n  \"energy_quote\": null,\n  \"capex_2026_usd_billion\": 20,\n  \"capex_is_minimum\": true,\n  \"capex_quote\": \"We currently expect our capital expenditures to be in excess of $20 billion in 2026, driven by our SI initiatives, including investments in compute infrastructure and data centers, the expansion and ramp of our manufacturing and R&D production lines and facilities, and growth in our fleet of company-operated SI-enabled assets and our retail, service and charging footprint.\",\n  \"autonomy_status\": null,\n  \"autonomy_quote\": null\n}",
+    "parsed": {
+      "energy_storage_gwh_ytd": null,
+      "energy_quote": null,
+      "capex_2026_usd_billion": 20,
+      "capex_is_minimum": true,
+      "capex_quote": "We currently expect our capital expenditures to be in excess of $20 billion in 2026, driven by our SI initiatives, including investments in compute infrastructure and data centers, the expansion and ramp of our manufacturing and R&D production lines and facilities, and growth in our fleet of company-operated SI-enabled assets and our retail, service and charging footprint.",
+      "autonomy_status": null,
+      "autonomy_quote": null
+    },
+    "accepted": {
+      "capex_2026_usd_billion": 20.0,
+      "capex_is_minimum": true
+    },
+    "checks": [
+      {
+        "field": "energy",
+        "check": "quote appears word for word in the 10-Q",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "field": "energy",
+        "check": "number appears in the quote",
+        "pass": false,
+        "detail": "value None"
+      },
+      {
+        "field": "energy",
+        "check": "value within 0-300 GWh",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "field": "capex",
+        "check": "quote appears word for word in the 10-Q",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "field": "capex",
+        "check": "number appears in the quote",
+        "pass": true,
+        "detail": "value 20"
+      },
+      {
+        "field": "capex",
+        "check": "value within $0-200B",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "field": "capex",
+        "check": "'in excess of' flag matches the quote",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "field": "autonomy",
+        "check": "status is one of the allowed answers",
+        "pass": false,
+        "detail": "status None"
+      },
+      {
+        "field": "autonomy",
+        "check": "quote appears word for word in the 10-Q",
+        "pass": false,
+        "detail": ""
+      },
+      {
+        "field": "autonomy",
+        "check": "'paid revenue' status needs a $ figure in the quote",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "error": null
+  }
+}

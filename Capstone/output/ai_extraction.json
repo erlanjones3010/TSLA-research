@@ -1,0 +1,87 @@
+{
+  "run_at_utc": "2026-12-02 23:42:09",
+  "route": "Purdue GenAI Studio API",
+  "model": "llama3.3:70b",
+  "source": "Tesla, Inc. Form 10-Q for the quarter ended September 30, 2026, filed 2026-10-22, SEC accession 0001628280-26-066775",
+  "excerpt_file": "data/tsla-q3-2026-excerpt.txt",
+  "prompt_sha256": "ca8a78e67ad1ec40",
+  "raw_output": "```json\n{\n  \"energy_storage_gwh_ytd\": 36.0,\n  \"energy_quote\": \"In 2026, we deployed 36.0 GWh of energy storage products through the third quarter.\",\n  \"capex_2026_usd_billion\": 20,\n  \"capex_is_minimum\": true,\n  \"capex_quote\": \"We currently expect our capital expenditures to be in excess of $20 billion in 2026, driven by our SI initiatives, including investments in compute infrastructure and data centers, the expansion and ramp of our manufacturing and R&D production lines and facilities, and growth in our fleet of company-operated SI-enabled assets and our retail, service and charging footprint.\",\n  \"autonomy_status\": \"launch or pilot disclosed, no revenue figure\",\n  \"autonomy_quote\": \"Since launching our Robotaxi service in June 2025, we have continued to expand and refine our product and operations - including the rollout of Cybercab in September 2026, capitalizing on our SI investments and scalable mobility infrastructure to advance a service-driven business model.\"\n}\n```",
+  "parsed": {
+    "energy_storage_gwh_ytd": 36.0,
+    "energy_quote": "In 2026, we deployed 36.0 GWh of energy storage products through the third quarter.",
+    "capex_2026_usd_billion": 20,
+    "capex_is_minimum": true,
+    "capex_quote": "We currently expect our capital expenditures to be in excess of $20 billion in 2026, driven by our SI initiatives, including investments in compute infrastructure and data centers, the expansion and ramp of our manufacturing and R&D production lines and facilities, and growth in our fleet of company-operated SI-enabled assets and our retail, service and charging footprint.",
+    "autonomy_status": "launch or pilot disclosed, no revenue figure",
+    "autonomy_quote": "Since launching our Robotaxi service in June 2025, we have continued to expand and refine our product and operations - including the rollout of Cybercab in September 2026, capitalizing on our SI investments and scalable mobility infrastructure to advance a service-driven business model."
+  },
+  "accepted": {
+    "energy_storage_gwh_ytd": 36.0,
+    "capex_2026_usd_billion": 20.0,
+    "capex_is_minimum": true,
+    "autonomy_status": "launch or pilot disclosed, no revenue figure"
+  },
+  "checks": [
+    {
+      "field": "energy",
+      "check": "quote appears word for word in the 10-Q",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "field": "energy",
+      "check": "number appears in the quote",
+      "pass": true,
+      "detail": "value 36.0"
+    },
+    {
+      "field": "energy",
+      "check": "value within 0-300 GWh",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "field": "capex",
+      "check": "quote appears word for word in the 10-Q",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "field": "capex",
+      "check": "number appears in the quote",
+      "pass": true,
+      "detail": "value 20"
+    },
+    {
+      "field": "capex",
+      "check": "value within $0-200B",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "field": "capex",
+      "check": "'in excess of' flag matches the quote",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "field": "autonomy",
+      "check": "status is one of the allowed answers",
+      "pass": true,
+      "detail": "status 'launch or pilot disclosed, no revenue figure'"
+    },
+    {
+      "field": "autonomy",
+      "check": "quote appears word for word in the 10-Q",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "field": "autonomy",
+      "check": "'paid revenue' status needs a $ figure in the quote",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "error": null
+}
