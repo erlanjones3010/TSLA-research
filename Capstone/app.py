@@ -60,7 +60,10 @@ with st.sidebar:
                "the Project 1 model and the 10-Q.")
     st.button("↺ Reset to base", on_click=reset, use_container_width=True)
     changed = [lbl for k, lbl, b, *_ in EXPOSED if st.session_state[k] != b]
-    (st.warning("Changed from base: " + "; ".join(changed)) if changed else st.success("All drivers at base"))
+    if changed:
+        st.warning("Changed from base: " + "; ".join(changed))
+    else:
+        st.success("All drivers at base")
     for k, lbl, b, lo, hi, step, fmt, why in EXPOSED:
         tip = f"Base {b}. {why}"
         if k == "tsla_scenario":
@@ -129,12 +132,12 @@ tabs = st.tabs(["🎯 Decision", "🏭 Tesla (corporate)", "📊 Meridian + Tesl
 with tabs[0]:
     st.markdown("#### What the system supports")
     st.markdown(f"""
-**1. Action.** At a **${out['price']:.2f}** share price, Tesla's {used} value is **${tv['values'][used]:.2f}**, so the expected
+**1. Action.** At a **\\${out['price']:.2f}** share price, Tesla's {used} value is **\\${tv['values'][used]:.2f}**, so the expected
 return is **{out['tsla_returns'][used]:+.1%} a year**. Meridian's Lab 13 optimizer gives Tesla **{w['TSLA']:.0%}** and keeps the
 lowest-risk mix that reaches 6.5%: **SGOV {w['SGOV']:.0%} · VCIT {w['VCIT']:.0%} · SPY {w['SPY']:.0%} · TLT {w['TLT']:.0%}**
 (expected {d['expected_return']:.2%}, volatility {d['vol']:.1%}).
 
-**2. Conditions.** Tesla would enter only above a {out['entry_return']:.0%} expected return, a price below **${ep:.2f}** on the {used}
+**2. Conditions.** Tesla would enter only above a {out['entry_return']:.0%} expected return, a price below **\\${ep:.2f}** on the {used}
 case. The Project 1 triggers read from the Q3 2026 10-Q by the AI monitor are not met (see 🤖).
 
 **3. System use.** The committee decision on whether to **approve, revise, defer or reject** this system is in `docs/decision-memo.md`.
@@ -160,7 +163,7 @@ with tabs[1]:
     adj = out["monitor"]["adjusted"]
     if adj:
         st.markdown(f"**AI-adjusted BASE:** at the energy-storage pace in the 10-Q ({adj['pace_gwh']:.0f} GWh for 2026 vs "
-                    f"{adj['forecast_gwh']:.1f} in the BASE forecast), BASE value is **${adj['value']:.2f}**.")
+                    f"{adj['forecast_gwh']:.1f} in the BASE forecast), BASE value is **\\${adj['value']:.2f}**.")
 
 # ---------------------------------------------------------------- meridian
 with tabs[2]:

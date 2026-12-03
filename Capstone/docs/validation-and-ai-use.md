@@ -48,30 +48,47 @@
 ### AI output I challenged or corrected
 **Case:** the same prompt sent to a smaller model (Llama 3.2) on 2026-12-02 (`output/ai_challenge_runs.json`) returned **null for energy storage** even though the filing states "In 2026, we deployed 36.0 GWh…", and **null for autonomy**. The guard rejected both fields; only its capex answer passed.
 
-**My check and disposition:** *[your words: what you checked, accepted / qualified / corrected / rejected, and why]*
+**My check and disposition — Rejected:** Llama 3.2 did not provide information about energy storage. The guard correctly rejected the response because it was incomplete.
 
 ## AI tools used
 | Tool | Model / version | Date | Used for | How I checked it |
 |---|---|---|---|---|
-| Purdue GenAI Studio | llama3.3:70b (and llama3.2 for the challenge run) | 2026-12-02 | In-system AI component: reading the Q3 2026 10-Q | *[your check]* |
-| Claude (Cowork) | claude-opus-5-5 | 2026-12-01 to *[date]* | Integration code, AI component, app, tests, document drafts | *[your check]* |
-| Codex | OpenAI Codex CLI, *[model/version]* | *[dates]* | *[what you used it for]* | *[your check]* |
+| Purdue GenAI Studio | llama3.3:70b (and llama3.2 for the challenge run) | 2026-12-02 | In-system AI component: reading the Q3 2026 10-Q | I compared the AI’s answers to the 10-Q and used the guard to check for errors. |
+| Claude (Cowork) | claude-opus-5-5 | 2026-12-01 to 2026-12-02 | Integration code, AI component, app, tests, document drafts | I ran the app and compared the results to my previous projects. |
+| Codex | OpenAI Codex CLI 0.169.0, GPT-6.1 Terra (reasoning low) | 2026-11-30 to 2026-12-04 | Writing code for the app and building the capstone project overall | I tested the code in the app to make sure it worked and fixed any errors I found. |
 
 ## Locked Changed-Input Record
 *(Written with AI off and committed before the run.)*
 
 **Changed input:** TSLA share price, from $354.81 to $100 (everything else at base)
 
-**My prediction** (commit link: ___):
+**My prediction** (commit link: https://github.com/erlanjones3010/TSLA-research/commit/317d57fbd85a04fc196426c74c277d5c1ef10a1c, 2026-12-03 02:11 UTC):
 - Tesla expected return (BASE): now −39.4%/yr → approximately +10%/yr
 - Tesla weight in Meridian: now 0% → 5%
 - Meridian mix: SGOV 35% / VCIT 25% / SPY 35% / TSLA 5%
 - Decision threshold: If Tesla's expected return exceeds 10% annually, I would change my recommendation to include a small allocation to Tesla.
 - Why: A lower share price makes Tesla more attractive because investors are paying less for the same projected future cash flows. However, I would keep Tesla's weight relatively small because of its high volatility.
 
-**Result after the run:** *[fill after]*
+**Result after the run (TSLA price $100.00, all else at base; AI closed):**
 
-**What I learned:** *[fill after]*
+| | Before ($354.81) | My prediction ($100) | After ($100) |
+|---|---|---|---|
+| Tesla BASE value | $15.91 | — | $16.12 |
+| Tesla WACC | 12.77% | — | 12.61% |
+| Tesla expected return (BASE) | −39.4%/yr | about +10%/yr | **−21.7%/yr** |
+| Tesla expected return (DOWNSIDE / UPSIDE) | −48.9% / −28.2% | — | −34.1% / −7.1% |
+| Tesla weight in Meridian | 0% | 5% | **0%** |
+| Meridian mix (SGOV / TLT / VCIT / SPY / TSLA) | 35 / 0 / 25 / 40 / 0 | 35 / 0 / 25 / 35 / 5 | **35 / 0 / 25 / 40 / 0** |
+| Meridian expected return / volatility | 6.58% / 5.64% | — | 6.58% / 5.64% |
+| Price below which Tesla enters (BASE) | $11.39 | — | $11.54 |
+| Decision threshold hit (expected return above 10%)? | — | yes | **no** |
+
+- Prediction vs result: the direction was right (a lower price raised Tesla's expected return, from −39.4% to −21.7%), but the size and the decision effect were wrong. The return stayed negative, Tesla's weight stayed 0%, and my 10% threshold was not reached, so the recommendation does not change.
+- Diagnosis: at $100 Tesla still trades at about 6.2 times its BASE value of $16.12, so closing that gap over 5 years still loses money even after the value grows at the 12.8% cost of equity. Tesla would need a price below about $11.54 to enter Meridian. The BASE value also rose slightly ($15.91 → $16.12) because a lower share price lowers Tesla's market value, which shifts the WACC weights toward cheaper debt (12.77% → 12.61%).
+
+*The before/after table and diagnosis wording were drafted with Claude after the run; the prediction and the lesson below are my own.*
+
+**What I learned:** I was right that lowering Tesla's price would improve its expected return, but I was wrong about how much it would improve and its weight in the portfolio. I learned that Tesla is still too expensive at $100 to be included in the portfolio.
 
 ## Reproducibility (cold run)
 - *[cold-run result from a clean download of the repo]*

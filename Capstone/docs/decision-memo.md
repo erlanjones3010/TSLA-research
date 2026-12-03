@@ -7,9 +7,9 @@
 **To:** Meridian Investment Committee  **Mandate:** Lab 13 (CPI + 4% = 6.5%, 7-year horizon, annual rebalancing, issuer limit 8%)  **As of:** 2026-09-30 (10-yr yield 5.26%, TSLA $354.81)
 
 ## My recommendation
-**1. Action:** *[your decision on Tesla: e.g. add / do not add / add only if…, with its conditions]*
+**1. Action — Do not add Tesla.** Do not add Tesla to the portfolio. Keep its weight at 0% unless the price drops below $11.39 in the base case or $27 in the upside case.
 
-**2. The system:** *[approve / revise / defer / reject for decision use, and why]*
+**2. The system — Approve.** I would approve the system because it uses the same inputs, checks AI responses, and follows Meridian's investment rules. However, it cannot predict Tesla's future stock price or guarantee the success of its self-driving technology. It also has limited historical data.
 
 ## What the system shows
 | | Result |
@@ -44,10 +44,10 @@
 - Anything the 10-Q does not say; the AI monitor rejects answers it cannot quote.
 
 ## Triggers that would reverse it
-*[your triggers: e.g. price, energy pace, paid autonomy revenue, yield]*
+I would reconsider my decision if Tesla's price drops below the entry price, energy storage grows faster than expected, Robotaxi starts making significant revenue, or Treasury yields fall enough to improve Tesla's value.
 
 ## Committee ask
-*[what you want approved]*
+I want the committee to approve 35% SGOV, 25% VCIT, 40% SPY, and 0% Tesla as the target for the December rebalance. I also want the committee to approve the system as a tool to help make investment decisions.
 
 ## AI use and checks
 Named tools, the GenAI Studio component, its guard, the challenged AI output and the Locked Changed-Input Record are in `docs/validation-and-ai-use.md`.
