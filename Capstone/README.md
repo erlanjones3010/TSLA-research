@@ -20,7 +20,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Optional: `python3 run_analysis.py` (writes `output/results.md`) and `python3 tests/test_system.py` (runs the tests). **No API key is needed to run the app:** it uses the last saved, guarded AI result in `output/ai_extraction.json`. To re-run the AI call, copy `.env.example` to `.env` and add a Purdue GenAI Studio key (never commit `.env`).
+Optional: `python3 run_analysis.py` (writes `output/results.md`) and `python3 tests/test_system.py` (runs the tests). **No API key is needed to run the app:** it uses the last saved, guarded AI result in `output/ai_extraction.json`. To re-run the AI call, copy `.env.example` to `.env` and add a Purdue GenAI Studio key after `GENAI_API_KEY=` (never commit `.env`).
 
 ## How the two components connect
 
