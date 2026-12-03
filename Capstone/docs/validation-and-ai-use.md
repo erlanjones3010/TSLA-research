@@ -91,7 +91,10 @@
 **What I learned:** I was right that lowering Tesla's price would improve its expected return, but I was wrong about how much it would improve and its weight in the portfolio. I learned that Tesla is still too expensive at $100 to be included in the portfolio.
 
 ## Reproducibility (cold run)
-- *[cold-run result from a clean download of the repo]*
+- 2026-12-03: downloaded the repo as a ZIP from GitHub (no `.env`, no API key), made a new Python virtual environment, ran `pip install -r requirements.txt` (streamlit 1.65, pandas 2.3), then followed the README.
+- `python3 tests/test_system.py`: all 9 tests passed.
+- `python3 run_analysis.py`: `output/results.md` matched the committed file except the run time.
+- `streamlit run app.py`: the app started and loaded all six tabs with no errors, using the saved AI result (no key needed). Newer Streamlit versions print a `use_container_width` deprecation notice in the terminal; it does not change any result.
 
 ## Limitations
 - Tesla's expected return assumes the price moves to the DCF value over 5 years.
