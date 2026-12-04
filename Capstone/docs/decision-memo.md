@@ -9,7 +9,7 @@
 ## My recommendation
 **1. Action — Do not add Tesla.** Do not add Tesla to the portfolio. Keep its weight at 0% unless the price drops below $11.39 in the base case or $27 in the upside case.
 
-**2. The system — Approve.** I would approve the system because it uses the same inputs, checks AI responses, and follows Meridian's investment rules. However, it cannot predict Tesla's future stock price or guarantee the success of its self-driving technology. It also has limited historical data.
+**2. The system — Approve.** I would approve the system because it uses the same inputs, checks AI responses, and follows Meridian's investment rules. It cannot predict Tesla's future stock price or guarantee the success of its self-driving technology. It also has limited historical data.
 
 ## What the system shows
 | | Result |
@@ -42,6 +42,9 @@
 - Tesla's autonomy economics: the 10-Q discloses a launch, not revenue.
 - Future risk and correlation beyond the 2021-2026 history.
 - Anything the 10-Q does not say; the AI monitor rejects answers it cannot quote.
+
+## Main risk
+The risk of my recommendation is missing a Tesla rally. Meridian is an endowment with a return target and a loss limit, so I'd rather miss a rally than break the rules for a stock that's priced far above its value.
 
 ## Triggers that would reverse it
 I would reconsider my decision if Tesla's price drops below the entry price, energy storage grows faster than expected, Robotaxi starts making significant revenue, or Treasury yields fall enough to improve Tesla's value.

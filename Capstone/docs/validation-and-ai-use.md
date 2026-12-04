@@ -20,6 +20,11 @@
 | TSLA month-end prices | Yahoo Finance adjusted close, downloaded 2026-12-02, `data/tsla_prices.csv`. Check: Sep 1, 2026 close $356.09 equals Project 1's price | 2021-10-29 to 2026-09-30 |
 | ETF prices, 10-year yield | Project 2 (Yahoo Finance; ALFRED DGS10 point in time) | 2026-09-30 yield 5.26% |
 
+**Revisions, licensing and privacy:**
+- Revisions: the 10-year yield is the ALFRED vintage known on each decision date, so later data revisions cannot leak into a decision. Tesla's 10-K and 10-Q are used as filed. TSLA prices are split- and dividend-adjusted closes downloaded on 2026-12-02; adjusted history can change after later corporate actions, so the file is saved in `data/` and checked against Project 1's $356.09 (Sep 1, 2026).
+- Licensing: SEC EDGAR filings and ALFRED/FRED data are public. Yahoo Finance prices are included only so this class project can be reproduced, not for redistribution.
+- Privacy: the system uses no personal data. The only credential, the GenAI Studio API key, stays in a local `.env` file that is never committed; `.env.example` has the variable names with an empty key.
+
 **Definitions:** Tesla expected return = (1 + cost of equity) × (DCF value ÷ price)^(1/5) − 1, so buying exactly at value earns the cost of equity. Cost of equity = shared 10-yr yield + 1.83 × 4.14%. Tesla risk = sample covariance of the trailing 24 monthly returns, annualized × 12, same as the ETFs.
 
 ## Tests (`python3 tests/test_system.py`)
