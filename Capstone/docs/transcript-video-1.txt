@@ -1,0 +1,74 @@
+FIN 43900 Capstone - Integrated Financial Analysis System (Meridian x Tesla)
+Video 1 - How I Built It with AI
+YouTube: https://youtu.be/MqTOl6uCvHo (4:53)
+Speaker: Erlan Jones
+
+[0:00] This is Erlan Jones, and this is Video 1 of my FIN 43900 capstone, how I built
+my Integrated Financial Analysis System with AI.
+
+[0:07] Two statements first. I used Claude and Codex to help me build and debug the
+system, and the system's AI component uses Purdue GenAI Studio to read Tesla's
+10-Q. The analysis and the decision are my own, and this is for education, not
+investment advice.
+
+[0:24] So, where I started. I didn't start from scratch. In Project 1, I valued
+Tesla and recommended not initiating a position. In Project 2, I built an app
+for the Meridian Foundation, a $100 million endowment with strict rules. For the
+capstone, I wanted one question answered: does Tesla belong in Meridian's
+portfolio?
+
+[0:44] So I reused both projects. The corporate folder is my Project 1 Tesla model,
+and the investment folder is my Project 2 Meridian engine. The only repair was
+one file path in the Project 2 engine so it could find the data in the new
+folder layout. I disclose this reuse in my validation doc.
+
+[1:02] How I used AI to connect them: I used Claude to write the code, as well as
+Codex to help me write and fix the code for the app, in system.py. The first
+thing I checked was that nothing broke when I moved my old work. So when I go to
+the test, this test re-runs my Project 1 model and checks that it still gives
+the same Tesla values: $16.54 for the base, $6.84 for the downside, and $39.10
+for the upside. It passes, so the reuse didn't change my old answers.
+
+[1:43] Then the system found something I had missed. My Tesla valuation used a
+10-year Treasury yield of 4.79% from September 1st. Meridian used 5.26% from
+September 30th. Two parts of the same decision were using two different rates. I
+decided both should use Meridian's 5.26% because it's the point-in-time rate on
+the decision date. That became my cross-component test.
+
+[2:10] An AI mistake I caught: the first formula for Tesla's expected return
+ignored that Tesla's value grows over five years. I checked it with a simple
+rule. If you buy a stock at exactly what it's worth, you should earn your cost
+of equity. The first version didn't pass that check, so we fixed the formula,
+and now there's a test for it.
+
+[2:37] I also caught problems just by using the app. The sidebar printed a line of
+code, and dollar signs turned some sentences into math formatting, so I needed
+to fix that. I flagged it, worked with Codex, and fixed it as well.
+
+[3:04] The system also has its own AI component. It sends Tesla's third-quarter
+10-Q to Llama 3.3 on Purdue's GenAI Studio and asks for three things: energy
+storage deployed so far this year, 2026 capital spending, and the status of
+Robotaxi. My code can't read a 10-Q like that, so this is the real work the AI
+does. I don't just trust it. The guard checks that every quote really appears in
+the filing, that every number appears in its quote, and that the values make
+sense.
+
+[3:37] Here's the guard. Now I'm going to go to the extraction. Llama 3.3 passed all
+10 checks: 36 GWh of storage, capital spending of more than $20 billion, and
+Robotaxi launched with no revenue figure yet. I also compared these answers to
+the 10-Q myself.
+
+[4:02] Here's the output I challenged. I ran the same prompt on a smaller model,
+Llama 3.2. It didn't give an energy storage number. The guard rejected it
+because it was incomplete, and I agreed, so my disposition is rejected.
+
+[4:16] How my thinking changed: before one test, with AI turned off, I wrote down a
+prediction and committed it to GitHub. I predicted that if Tesla's price dropped
+to $100, its expected return would be about +10% a year and it would get a 5%
+weight. I was actually wrong. The return was actually -21.7% a year, and the
+weight stayed at 0%. I was right that lowering Tesla's price would improve its
+expected return, but I was wrong about how much it would improve and its weight
+in the portfolio. I learned that Tesla is too expensive at $100 to be included
+in the portfolio.
+
+[4:52] Thank you.

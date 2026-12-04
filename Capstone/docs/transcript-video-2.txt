@@ -1,0 +1,104 @@
+FIN 43900 Capstone - Integrated Financial Analysis System (Meridian x Tesla)
+Video 2 - Technical Overview
+YouTube: https://youtu.be/oUkDYkQQHQ4 (7:50)
+Speaker: Erlan Jones
+
+[0:00] This is Erlan Jones, and this is Video 2 of my FIN 43900 capstone, the
+technical overview of my Integrated Financial Analysis System.
+
+[0:09] Two statements first. I used Claude and Codex to help build and debug the
+system, and the system's AI component uses Purdue GenAI Studio to read Tesla's
+10-Q. The analysis and the decision are my own, and this is for education, not
+investment advice.
+
+[0:24] How to reproduce it. When I go to the README, anyone can run this from the
+README. You download the repo, go into the Capstone folder, install the three
+packages in requirements.txt, and run streamlit run app.py.
+
+[0:42] There's also a test file here. I'll run it for you. All nine tests passed.
+And the run_analysis file writes the same results to the output markdown file, so
+anyone can see the inputs, the as-of date, and the decision without running
+anything. I checked this with a clean download from GitHub, and the results
+matched as well.
+
+[1:12] The system has four parts. The corporate folder is my Project 1 Tesla model:
+tesla_inputs, proforma for the forecast, and the valuation file for the DCF. I
+reused these without changing them. The investment folder is my Project 2
+Meridian engine. The config file holds the mandate rules, and engine.py handles
+the data and returns. The only change was repairing one data path. The system
+file is new; it connects the two. The AI component is also new; it's the
+generative AI part.
+
+[1:49] The data flows like this. First, the system gets the 10-year Treasury yield
+as of September 30, 2026, which is 5.26%. That one number goes into both sides.
+On the corporate side, it's the risk-free rate in Tesla's WACC and cost of
+equity. On the investment side, it sets Meridian's expected returns for the
+ETFs. Then Tesla's value becomes an expected return, and that expected return
+goes into Meridian's optimizer as a fifth asset. So two material inputs pass
+between the components: the shared yield and Tesla's expected return.
+
+[2:22] Let me walk through the main functions in system.py. shared_risk_free gets
+the 10-year yield for the decision date. If the yield is missing or out of date,
+it stops the system instead of guessing. tesla_values re-runs my Project 1 DCF at
+the shared yield and the September 30th Tesla price of $354.81. It gives $6.75
+downside, $15.91 for the base, and $37.11 in the upside per share.
+
+[3:07] implied_return turns value into an expected return. The formula is 1 plus the
+cost of equity, times value over price to the one-fifth power, minus 1. That
+assumes the price moves to the value over 5 years while the value grows at the
+cost of equity. So at $15.91 against $354.81, that's about -39% a year, which is
+crazy.
+
+[3:38] meridian_decision is the Project 2 optimizer with Tesla added. It searches for
+the lowest-volatility mix that reaches Meridian's 6.5% target, with Tesla capped
+at 8% because of the single-issuer rule, a cash reserve of at least 3%, and no
+more than 25% turnover. The answer is 35% SGOV, 25% VCIT, 40% SPY, and 0% Tesla.
+
+[4:03] tsla_entry_return and entry_price work backward: what return would Tesla need
+before the optimizer adds it, and what price gives that return? The answer is
+about 21%, which means a price below $11.39 in the base case. And forced_sleeve
+shows what happens if the committee forces 5% into Tesla anyway: the expected
+return drops from 6.58% to 4.15%, and the worst 12-month loss goes to 13.1%,
+which breaks the 10% limit.
+
+[4:41] Now I'm going to show you the AI component and the guard. run_extraction sends
+passages from Tesla's Q3 10-Q to Llama 3.3 on GenAI Studio at temperature zero,
+and asks for JSON with three facts and a quote for each: energy storage, 2026
+capex, and Robotaxi status.
+
+[5:09] The guard decides whether to use that answer. Each quote has to appear word for
+word in the filing. Each number has to appear inside its quote. The values have
+to be in a sensible range, the autonomy status has to be one of the three
+allowed answers, and a "paid revenue" answer needs a dollar figure. If any check
+fails, that answer is rejected.
+
+[5:30] The saved run passed all 10 checks, and then the trigger_monitor in the
+system file uses those facts. Energy storage at 36 GWh through Q3 is behind my
+Project 1 pace, so the system re-runs the base forecast at the real pace and
+Tesla's value drops to $14.16. So the AI output actually changes a number, and
+it sets the trigger statuses in my memo.
+
+[6:05] My highest-risk claim is that both components really use one shared yield. If
+they didn't, the Tesla value and the Meridian returns would be built on two
+different rates, and the decision would mix them.
+
+[6:18] If I go down to cross_component_checks, this does two things. First, it
+compares Project 1's rate, 4.79%, with Meridian's 5.26%. They're 47 basis points
+apart, more than my 25 basis point tolerance, so the system flags a mismatch and
+uses one rate for both. Second, it moves the yield up one point and checks the
+direction. Tesla's value should fall and Meridian's bond returns should rise.
+Both happen, so it passes.
+
+[6:46] You can even see it live. I go over here and reset to base. When I raise it to
+6.25%, Tesla's base value drops, the bond returns go up, and Tesla is still at
+0%. There's also a test where the yield is missing for a date. The system stops
+instead of running with half the data.
+
+[7:15] The biggest limitation is the expected-return assumption. The system assumes
+Tesla's price moves to my DCF value over 5 years. That may never happen. A stock
+can stay above its value for a long time. Tesla's risk and correlation also come
+from only 5 years of monthly data, from 2021 to 2026. And the AI monitor reads
+one filing. If a fact isn't quoted clearly, the guard rejects it, so the system
+can miss information. That's exactly what happened with Llama 3.2.
+
+[7:45] That's how the system is built and tested. Thank you.

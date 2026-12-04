@@ -1,0 +1,74 @@
+FIN 43900 Capstone - Integrated Financial Analysis System (Meridian x Tesla)
+Video 3 - Committee Presentation
+YouTube: https://youtu.be/ZPGREJFUFGg (5:52)
+Speaker: Erlan Jones
+
+[0:00] Hello, this is Erlan Jones, and this is Video 3 of my FIN 43900 capstone, my
+recommendation to the Meridian Investment Committee.
+
+[0:08] Two statements first. I used Claude and Codex to help build and debug the
+system, and the system's AI component uses Purdue GenAI Studio to read Tesla's
+10-Q. The analysis and decision are my own, and this is for education, not
+investment advice.
+
+[0:24] This is the system running live, as of September 30th, 2026. It joins my
+Tesla valuation from Project 1 with Meridian's portfolio rules from Project 2,
+using one shared 10-year Treasury yield of 5.26%. The question is whether Tesla
+belongs in Meridian's portfolio. Right now, the answer on the screen is 0% Tesla.
+
+[0:48] We change this to upside. Let it load. I'll switch to the upside scenario.
+Tesla's value rises to about $37 a share, but the price is still $354.81, so the
+expected return is still about -28% a year. The weight stays at 0% as well.
+
+[1:16] Now let me cut the price to $100. It's loading. Even at $100, Tesla's expected
+return is still negative, and the weight is still 0%. That's the test I predicted
+before running it, and I was wrong. I expected Tesla to get 5%.
+
+[2:03] My recommendation has two parts. First, the action: do not add Tesla. Keep its
+weight at 0% unless the price drops below $11.39 in the base case or $27 in the
+upside case. Second, the system: I would approve it, because it uses the same
+inputs, checks AI responses, and follows Meridian's investment rules. It cannot
+predict Tesla's future stock price or guarantee the success of its self-driving
+technology, and it has limited historical data.
+
+[2:38] Here's why. My Tesla model values the stock between $6.75 in the downside case
+and $37.11 in the upside case, with $15.91 in the base case. The price is still
+$354.81. If the price moves toward value over 5 years, that's a return of -28%
+to -49% a year.
+
+[3:05] Meridian needs 6.5% a year with strict limits. The best mix the system finds is
+35% SGOV, 25% VCIT, and 40% SPY, with an expected return of 6.58%. Tesla would
+only come in if its expected return were above 21%, which means a price around
+$11 in the base case.
+
+[3:33] I also tested forcing 5% into Tesla. The expected return drops from 6.58% to
+4.15%, which misses the target, and the worst 12-month loss rises to 13.1%,
+which breaks Meridian's 10% limit. So adding Tesla hurts on both return and
+risk. And this result is not fragile. I changed the yield, beta, the equity risk
+premium, the horizon, and the scenario. Tesla's weight is 0% in every case.
+
+[4:03] The system's AI reads Tesla's third-quarter 10-Q, and the guard checks every
+answer against the filing. Energy storage was 36 GWh through the third quarter,
+behind my forecast. Capital spending is expected to be more than $20 billion.
+Robotaxi has launched, but there's no revenue figure yet, so none of my
+conditions to buy Tesla have been met, and at the actual energy pace, Tesla's
+base value drops to $14.16.
+
+[4:39] The main assumption is that Tesla's price moves toward my DCF value over 5
+years. That may not happen. A stock can stay expensive for a long time. The
+system also cannot establish whether Tesla's self-driving business will make
+money, how Tesla's risk will behave beyond the 2021 to 2026 data, or anything the
+10-Q doesn't say clearly.
+
+[5:02] The risk of my recommendation is missing a Tesla rally. Meridian is an
+endowment with a return target and a loss limit, so I'd rather miss a rally than
+break the rules for a stock that's priced far above its value.
+
+[5:17] I would reconsider my decision if Tesla's price drops below the entry price,
+energy storage grows faster than expected, Robotaxi starts making significant
+revenue, or Treasury yields fall enough to improve Tesla's value.
+
+[5:31] I want the committee to approve 35% SGOV, 25% VCIT, 40% SPY, and 0% Tesla as
+the target for the December rebalance. I also want the committee to approve the
+system as a tool to help make investment decisions. Thank you, and have a good
+day.
